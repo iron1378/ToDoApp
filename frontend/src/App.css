@@ -1,0 +1,328 @@
+/* ================================================
+   RESET ET BASE
+   ================================================ */
+
+/* Reset universel: supprime marges/paddings par défaut du navigateur
+   box-sizing: border-box = width/height incluent le padding et la bordure */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  /* Dégradé violet en fond de page */
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+/* ================================================
+   CONTENEUR PRINCIPAL
+   ================================================ */
+
+.app {
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+  width: 100%;
+  max-width: 620px;
+  overflow: hidden; /* masque ce qui dépasse des coins arrondis */
+}
+
+/* ================================================
+   HEADER
+   ================================================ */
+
+.app-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 2rem 2rem 1.5rem;
+  text-align: center;
+}
+
+.app-header h1 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  margin-bottom: 0.75rem;
+}
+
+.stats {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.95rem;
+  opacity: 0.9;
+}
+
+.stat-separator {
+  opacity: 0.5;
+}
+
+/* ================================================
+   CONTENU PRINCIPAL
+   ================================================ */
+
+.app-main {
+  padding: 1.75rem;
+}
+
+/* ================================================
+   FORMULAIRE D'AJOUT
+   ================================================ */
+
+.add-todo-form {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.todo-input {
+  flex: 1;
+  padding: 0.875rem 1.125rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-family: inherit;
+  outline: none;
+  /* transition: animation fluide lors du changement de propriété */
+  transition: border-color 0.2s, box-shadow 0.2s;
+  color: #2d3748;
+}
+
+.todo-input:focus {
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15);
+}
+
+.todo-input::placeholder {
+  color: #a0aec0;
+}
+
+/* ================================================
+   BOUTONS
+   ================================================ */
+
+.btn {
+  padding: 0.875rem 1.25rem;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: inherit;
+  transition: all 0.2s;
+}
+
+.btn-add {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  white-space: nowrap;
+  padding: 0.875rem 1.5rem;
+}
+
+.btn-add:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(102, 126, 234, 0.45);
+}
+
+.btn-add:active {
+  transform: translateY(0);
+}
+
+.btn-delete {
+  background: transparent;
+  color: #cbd5e0;
+  padding: 0.35rem 0.55rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+.btn-delete:hover {
+  background: #fff5f5;
+  color: #e53e3e;
+}
+
+/* ================================================
+   LISTE DES TÂCHES
+   ================================================ */
+
+.todo-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.875rem 1rem;
+  background: #f8fafc;
+  border-radius: 12px;
+  border: 2px solid transparent;
+  transition: all 0.2s;
+}
+
+.todo-item:hover {
+  border-color: #e2e8f0;
+  background: white;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  transform: translateX(2px); /* légère translation au survol */
+}
+
+.todo-item.completed {
+  background: #f0fff4;
+  opacity: 0.75;
+}
+
+/* Checkbox personnalisée */
+.todo-checkbox {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  accent-color: #667eea; /* couleur de la checkbox cochée (CSS moderne) */
+  flex-shrink: 0;
+}
+
+/* Contenu textuel de la tâche */
+.todo-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0; /* permet au texte de se tronquer avec overflow */
+}
+
+.todo-title {
+  font-size: 1rem;
+  color: #2d3748;
+  cursor: default;
+  /* text-overflow: ellipsis pour les titres très longs */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: block;
+}
+
+/* Titre barré quand la tâche est complétée */
+.completed .todo-title {
+  text-decoration: line-through;
+  color: #a0aec0;
+}
+
+.todo-date {
+  font-size: 0.75rem;
+  color: #a0aec0;
+}
+
+/* Champ d'édition inline */
+.todo-edit-input {
+  flex: 1;
+  border: 2px solid #667eea;
+  border-radius: 8px;
+  padding: 0.3rem 0.6rem;
+  font-size: 1rem;
+  font-family: inherit;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15);
+}
+
+/* ================================================
+   MESSAGES D'ÉTAT
+   ================================================ */
+
+.empty-message {
+  text-align: center;
+  color: #a0aec0;
+  padding: 3rem 1rem;
+  font-size: 1rem;
+  font-style: italic;
+}
+
+.error-message {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff5f5;
+  border: 1px solid #fed7d7;
+  color: #c53030;
+  padding: 0.875rem 1rem;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  gap: 1rem;
+}
+
+.error-message button {
+  background: none;
+  border: none;
+  color: #c53030;
+  cursor: pointer;
+  font-size: 1rem;
+  flex-shrink: 0;
+  padding: 0 0.25rem;
+}
+
+/* Indicateur de chargement */
+.loading {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: #a0aec0;
+}
+
+/* Animation CSS: spinner tournant */
+.spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid #e2e8f0;
+  border-top-color: #667eea;
+  border-radius: 50%;
+  margin: 0 auto 1rem;
+  /* animation: nom durée timing-function iteration-count */
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ================================================
+   FOOTER AVEC BARRE DE PROGRESSION
+   ================================================ */
+
+.app-footer {
+  padding: 1rem 1.75rem 1.5rem;
+  border-top: 1px solid #f0f4f8;
+}
+
+.progress-bar {
+  height: 6px;
+  background: #e2e8f0;
+  border-radius: 99px;
+  overflow: hidden;
+  margin-bottom: 0.5rem;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #667eea, #764ba2);
+  border-radius: 99px;
+  /* transition fluide quand le pourcentage change */
+  transition: width 0.4s ease;
+}
+
+.progress-text {
+  font-size: 0.8rem;
+  color: #a0aec0;
+  text-align: right;
+}

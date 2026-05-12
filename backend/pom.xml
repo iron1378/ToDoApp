@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <!--
+        spring-boot-starter-parent: "parent POM" qui configure automatiquement
+        des dizaines de paramètres (versions des dépendances, plugins Maven, etc.)
+        On hérite de toute la configuration de Spring Boot sans rien écrire manuellement.
+    -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.2.0</version>
+        <relativePath/>
+    </parent>
+
+    <!-- Identifiant unique de notre projet (groupId.artifactId) -->
+    <groupId>com.todo</groupId>
+    <artifactId>todo-backend</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <name>todo-backend</name>
+    <description>Todo App Backend with Spring Boot and PostgreSQL</description>
+
+    <properties>
+        <!-- On utilise Java 17 (minimum requis par Spring Boot 3.x) -->
+        <java.version>17</java.version>
+    </properties>
+
+    <dependencies>
+
+        <!--
+            spring-boot-starter-web:
+            Inclut automatiquement: Tomcat (serveur HTTP), Spring MVC (routes),
+            Jackson (conversion Java <-> JSON). Tout ce qu'il faut pour une API REST.
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <!--
+            spring-boot-starter-data-jpa:
+            JPA = Java Persistence API (standard pour accéder aux bases de données).
+            Inclut Hibernate (l'implémentation JPA) qui convertit nos classes Java
+            en tables SQL automatiquement.
+        -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa</artifactId>
+        </dependency>
+
+        <!--
+            postgresql:
+            Le driver JDBC (Java Database Connectivity) pour PostgreSQL.
+            scope=runtime: seulement nécessaire à l'exécution, pas à la compilation.
+        -->
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
+        <!-- Tests unitaires avec JUnit 5 et Mockito -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!--
+                spring-boot-maven-plugin: permet de créer un "fat JAR"
+                (un seul fichier .jar qui contient tout, y compris Tomcat)
+                Commande: mvn spring-boot:run pour lancer en développement
+            -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>

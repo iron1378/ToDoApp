@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo App</title>
+  </head>
+  <body>
+    <!--
+      Point de montage de l'application React.
+      React va injecter tout son DOM virtuel dans cette div.
+      C'est tout ce dont React a besoin dans le HTML!
+      Le reste (composants, styles, logique) vient de JavaScript.
+    -->
+    <div id="root"></div>
+
+    <!--
+      type="module": indique au navigateur que c'est un module ES6.
+      Vite intercepte cette requête et sert le code React transpilé.
+      En production, ce serait un fichier bundle minifié.
+    -->
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
